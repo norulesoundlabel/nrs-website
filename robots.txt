@@ -2,6 +2,9 @@
 User-agent: *
 Allow: /
 
+# Content Signals (contentsignals.org): ricerca, input AI e addestramento consentiti
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+
 # Crawler AI (addestramento, ricerca e assistenti): consentiti esplicitamente
 User-agent: GPTBot
 User-agent: OAI-SearchBot
@@ -21,9 +24,23 @@ User-agent: Amazonbot
 User-agent: DuckAssistBot
 User-agent: MistralAI-User
 User-agent: cohere-ai
+User-agent: Applebot
+User-agent: FacebookBot
+User-agent: Googlebot
+User-agent: Googlebot-Image
+User-agent: YouBot
+User-agent: Diffbot
+User-agent: ImagesiftBot
+User-agent: Timpibot
+User-agent: PetalBot
+User-agent: Bytespider
+User-agent: DeepSeekBot
+User-agent: Kagibot
+User-agent: ia_archiver
 Allow: /
 
 # Riassunto leggibile dalle macchine (il sito è renderizzato via JavaScript)
-# https://norulesound.com/llms.txt
+# https://norulesound.com/llms.txt  (breve)
+# https://norulesound.com/llms-full.txt  (completo: bio, artisti, link)
 
 Sitemap: https://norulesound.com/sitemap.xml

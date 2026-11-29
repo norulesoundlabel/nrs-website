@@ -331,6 +331,21 @@
     }
   }
 
+  /* ---------- SEO: roster come dati strutturati (si aggiorna da data.js) ---------- */
+  try{
+    const people = (D.roster || []).map(a => {
+      const same = [a.soundcloud, a.instagram, a.beatport, a.spotify].map(x => S.httpsURL(x)).filter(Boolean);
+      return {"@type": "MusicGroup", name: a.name, genre: a.genre, description: a.bio, sameAs: same,
+        memberOf: {"@id": "https://norulesound.com/#organization"}};
+    });
+    if(people.length){
+      const tag = document.createElement("script");
+      tag.type = "application/ld+json";
+      tag.textContent = JSON.stringify({"@context": "https://schema.org", "@type": "ItemList", name: "Roster No Rules Sound", itemListElement: people.map((p, i) => ({"@type": "ListItem", position: i + 1, item: p}))});
+      document.head.appendChild(tag);
+    }
+  }catch(e){}
+
   /* ---------- NEWSLETTER (beehiiv) ---------- */
   const nlWrap = $("#newsletterFormWrap");
   if(nlWrap){
@@ -413,8 +428,8 @@
     if($("#aboutText")) $("#aboutText").textContent = currentLang === "en" ? (D.label.aboutEn || D.label.about) : D.label.about;
 
     const description = currentLang === "en"
-      ? "No Rules Sound — Italian Hard Bounce and Hard Techno collective and label. Artists, releases, playlist and contacts."
-      : "No Rules Sound — collettivo ed etichetta Hard Bounce e Hard Techno. Artisti, uscite, playlist e contatti.";
+      ? "No Rules Sound (NRS): Italian Hard Bounce and Hard Techno collective and label, born from car parks turned into dance floors. Roster, releases, events and demo drop."
+      : "No Rules Sound (NRS): collettivo ed etichetta italiana di Hard Bounce e Hard Techno, nata dai parcheggi trasformati in dancefloor. Roster, uscite, eventi e demo.";
     const metaDescription = document.querySelector('meta[name="description"]');
     const ogDescription = document.querySelector('meta[property="og:description"]');
     if(metaDescription) metaDescription.content = description;
@@ -493,7 +508,7 @@
       if(!current) return;
       navSectionLinks.forEach(link => link.classList.toggle("is-active", link === sectionLinkMap.get("#" + current.target.id)));
     }, { rootMargin: "-35% 0px -55%", threshold: [0.01, 0.25, 0.6] });
-    document.querySelectorAll("#top, #roster, #uscite, #playlist, #demo-drop, #newsletter, #contatti").forEach(section => navObserver.observe(section));
+    document.querySelectorAll("#top, #chi-siamo, #roster, #uscite, #playlist, #eventi, #demo-drop, #newsletter, #contatti").forEach(section => navObserver.observe(section));
   }
 
   /* ---------- MICRO-ANIMAZIONI ---------- */
@@ -520,6 +535,58 @@
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const pointerFine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+
+  /* ---------- MOTION: glow cursore, tilt card, bottoni magnetici, parallax ---------- */
+  if(!reduceMotion){
+    document.querySelectorAll("#rosterGrid .artist-card, #productionGrid .artist-card, .artist-card").forEach((c, i) => c.style.setProperty("--i", String(i % 4)));
+    let sy = 0, ticking = false;
+    const onScroll = () => {
+      if(ticking) return; ticking = true;
+      requestAnimationFrame(() => {
+        sy = window.scrollY;
+        document.documentElement.style.setProperty("--sy", String(Math.min(sy, 1400)));
+        const dd = document.querySelector(".demo-drop");
+        if(dd){ const r = dd.getBoundingClientRect(); document.documentElement.style.setProperty("--dy", String(Math.round((r.top / window.innerHeight) * -18))); }
+        ticking = false;
+      });
+    };
+    window.addEventListener("scroll", onScroll, {passive: true}); onScroll();
+
+    if(pointerFine){
+      const glow = document.createElement("div");
+      glow.className = "fx-glow"; glow.setAttribute("aria-hidden", "true");
+      document.body.appendChild(glow);
+      let gx = 0, gy = 0, gr = false;
+      window.addEventListener("pointermove", e => {
+        gx = e.clientX; gy = e.clientY; glow.classList.add("is-on");
+        if(gr) return; gr = true;
+        requestAnimationFrame(() => { glow.style.setProperty("--gx", gx + "px"); glow.style.setProperty("--gy", gy + "px"); gr = false; });
+      }, {passive: true});
+      document.addEventListener("pointerleave", () => glow.classList.remove("is-on"));
+
+      document.querySelectorAll(".artist-card, .presave-box, .events__frame").forEach(card => {
+        card.classList.add("tilt");
+        card.addEventListener("pointermove", e => {
+          const r = card.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+          card.style.setProperty("--ry", ((px - .5) * 5).toFixed(2) + "deg");
+          card.style.setProperty("--rx", ((.5 - py) * 5).toFixed(2) + "deg");
+          card.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+          card.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+        });
+        card.addEventListener("pointerleave", () => { card.style.setProperty("--rx", "0deg"); card.style.setProperty("--ry", "0deg"); });
+      });
+
+      document.querySelectorAll(".btn--primary, .hero__cta .btn, .roster__cta .btn").forEach(b => {
+        b.addEventListener("pointermove", e => {
+          const r = b.getBoundingClientRect();
+          b.style.transform = "translate(" + ((e.clientX - r.left - r.width / 2) * .12).toFixed(1) + "px," + ((e.clientY - r.top - r.height / 2) * .2).toFixed(1) + "px)";
+        });
+        b.addEventListener("pointerleave", () => { b.style.transform = ""; });
+      });
+    }
+  }
 
   /* ---------- HERO: GRIGLIA 3D ANIMATA (canvas, no dipendenze) ---------- */
   const heroCanvas = $("#heroCanvas");
