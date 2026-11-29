@@ -83,6 +83,9 @@ window.NRS_DATA = {
   // Lista pre-save: aggiungi una voce per ogni prossima uscita.
   // Il sito mostra AUTOMATICAMENTE la più vicina non ancora uscita (releaseDate = "AAAA-MM-GG")
   // e nasconde quelle passate. Senza releaseDate la voce resta sempre visibile.
+  // Link FISSO del pre-save su Hypeddit: cambiate il contenuto su Hypeddit e il sito si aggiorna da solo
+  // (titolo + copertina letti da /api/presave, cache ~5 minuti). Lasciate "" per tornare a "???".
+  presaveUrl: "https://hypeddit.com/site-presave",
   presaves: [
     // Nessun pre-save al momento: il box mostra "???". Esempio da aggiungere quando serve:
     // { trackTitle: "ARTISTA — Titolo", url: "https://hypeddit.com/...", cover: "", releaseDate: "2026-12-05" },

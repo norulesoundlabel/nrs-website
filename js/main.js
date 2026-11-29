@@ -39,7 +39,7 @@
       newsletterText: "Nuove uscite, date live e drop in anteprima, dritti in inbox. Niente spam, promesso — no rules, ma questa la rispettiamo.",
       footerTag: "No Rules Sound — Italian Hard Bounce & Hard Techno collective.",
       followLabel: "Seguici", rights: "Tutti i diritti riservati.",
-      rosterNumber: "ROSTER Nº", booking: "Booking", bookable: "Bookable", bookingArtists: "Artists", productionTeam: "Team Production", bookingSupport: "Per disponibilità e booking, scrivici direttamente.", bookingAll: "Richiedi booking", presaveNow: "Pre-save ora",
+      rosterNumber: "ROSTER Nº", booking: "Booking", bookable: "Bookable", bookingArtists: "Artists", productionTeam: "Team Production", bookingSupport: "Per disponibilità e booking, scrivici direttamente.", bookingAll: "Richiedi booking", presaveNow: "Pre-save ora", navEvents: "Eventi", eventsLabel: "Dal vivo", eventsTitle: "Eventi", eventsText: "Le prossime date NRS, sempre aggiornate da Resident Advisor.", eventsAll: "Tutti gli eventi su RA",
       noPresave: "Nessuna uscita in pre-save al momento. Torna presto — o seguici sui social per essere avvisato.",
       subscribe: "Iscriviti alla newsletter",
       noSoundcloud: "Account SoundCloud non collegato: aggiungi il link in js/data.js → socials.soundcloud.",
@@ -56,7 +56,7 @@
       newsletterText: "New releases, live dates and early drops, straight to your inbox. No spam, promise — no rules, but we respect this one.",
       footerTag: "No Rules Sound — Italian Hard Bounce & Hard Techno collective.",
       followLabel: "Follow us", rights: "All rights reserved.",
-      rosterNumber: "ROSTER NO.", booking: "Booking", bookable: "Bookable", bookingArtists: "Artists", productionTeam: "Production Team", bookingSupport: "For availability and booking, contact us directly.", bookingAll: "Request booking", presaveNow: "Pre-save now",
+      rosterNumber: "ROSTER NO.", booking: "Booking", bookable: "Bookable", bookingArtists: "Artists", productionTeam: "Production Team", bookingSupport: "For availability and booking, contact us directly.", bookingAll: "Request booking", presaveNow: "Pre-save now", navEvents: "Events", eventsLabel: "Live", eventsTitle: "Events", eventsText: "The next NRS dates, always up to date from Resident Advisor.", eventsAll: "All events on RA",
       noPresave: "There are no releases available for pre-save right now. Check back soon — or follow us on social media for updates.",
       subscribe: "Join the newsletter",
       noSoundcloud: "SoundCloud is not connected yet: add the link in js/data.js → socials.soundcloud.",
@@ -283,28 +283,44 @@
     }
   }
 
-  /* ---------- PRE-SAVE (visibile da solo finché la data di uscita non è passata) ---------- */
+  /* ---------- PRE-SAVE ----------
+     Link fisso Hypeddit (D.presaveUrl): lo aggiornate su Hypeddit e il sito legge da solo
+     titolo e copertina tramite /api/presave. Se la lettura fallisce, resta il bottone al link. */
   const presaveBox = $("#presaveBox");
   if(presaveBox){
+    const live = S.httpsURL(D.presaveUrl);
     const ts = x => { const d = x.releaseDate ? new Date(x.releaseDate + "T23:59:59") : null; return d && !isNaN(d) ? d.getTime() : Infinity; };
-    const upcoming = D.presaves.filter(x => x.url && ts(x) >= Date.now()).sort((a, b) => ts(a) - ts(b));
-    const p = upcoming[0];
-    if(p){
+    const manual = D.presaves.filter(x => x.url && ts(x) >= Date.now()).sort((a, b) => ts(a) - ts(b))[0];
+    const draw = (item, link) => {
+      presaveBox.textContent = "";
       const meta = el("div", "presave-box__meta");
-      if(p.cover){
+      if(item.cover){
         const cover = document.createElement("img");
         cover.className = "presave-box__cover";
-        cover.src = p.cover;
-        cover.alt = p.trackTitle || "";
-        cover.loading = "lazy";
+        cover.src = item.cover; cover.alt = item.title || ""; cover.width = 400; cover.height = 400;
+        cover.decoding = "async"; cover.referrerPolicy = "no-referrer";
+        cover.addEventListener("error", () => cover.remove());
         meta.appendChild(cover);
       }
-      meta.appendChild(el("p", "presave-box__track mono", escapeHtml(p.trackTitle || "")));
+      meta.appendChild(el("p", "presave-box__track mono", item.title || "PRE-SAVE"));
+      if(item.artist) meta.appendChild(el("p", "presave-box__artist mono", item.artist));
       presaveBox.appendChild(meta);
       const a = el("a", "btn btn--primary btn--full");
       a.dataset.copyKey = "presaveNow";
-      a.href = p.url; a.target = "_blank"; a.rel = "noopener";
+      a.href = link; a.target = "_blank"; a.rel = "noopener";
       presaveBox.appendChild(a);
+      a.textContent = t("presaveNow");
+    };
+    if(live){
+      draw({}, live);
+      presaveBox.classList.add("is-loading");
+      fetch("/api/presave", {headers: {Accept: "application/json"}})
+        .then(r => r.ok ? r.json() : Promise.reject())
+        .then(d => { if(d && d.ok) draw({title: String(d.track || d.title || ""), artist: String(d.artist || ""), cover: S.httpsURL(d.cover)}, live); })
+        .catch(() => {})
+        .finally(() => presaveBox.classList.remove("is-loading"));
+    } else if(manual){
+      draw({title: manual.trackTitle, cover: manual.cover}, manual.url);
     } else {
       const meta = el("div", "presave-box__meta");
       meta.appendChild(el("p", "presave-box__track mono", "???"));
