@@ -4,7 +4,7 @@
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-/mMSRYSP+u7QqoBEpH8AJp3iaGl0+PSrO1jX9JaXA9Q='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://i1.sndcdn.com https://i2.sndcdn.com https://hypeddit-gates-prod.s3.amazonaws.com; frame-src https://ra.co https://*.ra.co https://open.spotify.com https://w.soundcloud.com https://embeds.beehiiv.com; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-/mMSRYSP+u7QqoBEpH8AJp3iaGl0+PSrO1jX9JaXA9Q=' https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://www.facebook.com https://i1.sndcdn.com https://i2.sndcdn.com https://hypeddit-gates-prod.s3.amazonaws.com; frame-src https://ra.co https://*.ra.co https://open.spotify.com https://w.soundcloud.com https://embeds.beehiiv.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; upgrade-insecure-requests
 
 /llms.txt
   Content-Type: text/plain; charset=utf-8
