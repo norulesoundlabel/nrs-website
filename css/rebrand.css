@@ -281,6 +281,5 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .events__head{max-width:60ch}
 .events__frame{position:relative;border:1px solid var(--red);box-shadow:0 0 40px -14px rgba(224,16,26,.5);background:linear-gradient(#101010ee,#101010ee),url('../assets/rebrand/thorns-red.webp') center/cover;padding:clamp(.4rem,1.5vw,1rem);min-height:0}
 .events__frame::before{content:"RESIDENT ADVISOR";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono,monospace);font-size:.7rem;letter-spacing:.4em;color:#555;z-index:0}
-.events__frame iframe{position:relative;z-index:1;display:block;width:100%;height:clamp(460px,62vh,650px);border:0;background:transparent}
-.events__all{align-self:flex-start}
-@media(max-width:700px){.events{gap:1.2rem}.events__frame{padding:.3rem;min-height:0}.events__all{align-self:stretch;width:100%}}
+.events__frame iframe{position:relative;z-index:1;display:block;width:100%;height:clamp(360px,48vh,520px);border:0;background:transparent}
+@media(max-width:700px){.events{gap:1.2rem}.events__frame{padding:.3rem;min-height:0}}
