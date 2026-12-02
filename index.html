@@ -41,9 +41,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <meta name="theme-color" content="#0b0b0b">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Work+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/work-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/responsive.css">
 <link rel="stylesheet" href="css/rebrand.css">
@@ -162,7 +160,7 @@ DESTROY THE SILENCE</p>
     <p class="split__text" data-i18n="eventsText">Le prossime date NRS, sempre aggiornate da Resident Advisor.</p>
   </div>
   <div class="events__frame">
-    <iframe src="https://ra.co/promoters/198533/widget/events?theme=dark&amp;transparentBackground=true" title="No Rules Sound — Resident Advisor events" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" width="100%" height="400" style="border:none"></iframe>
+    <iframe data-consent-src="https://ra.co/promoters/198533/widget/events?theme=dark&amp;transparentBackground=true" data-vendor="Resident Advisor" data-direct="https://ra.co/promoters/198533" title="No Rules Sound — Resident Advisor events" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" width="100%" height="400" style="border:none"></iframe>
   </div>
 </section>
 
@@ -223,6 +221,7 @@ DESTROY THE SILENCE</p>
   </div>
   <div class="footer__bottom">
     <span>© <span id="year"></span> No Rules Sound. <span data-i18n="rights">Tutti i diritti riservati.</span></span>
+    <a href="privacy.html" class="footer__cookies">Privacy &amp; Cookie</a>
     <button type="button" id="manageCookies" class="footer__cookies">Gestisci cookie</button>
   </div>
 </footer>

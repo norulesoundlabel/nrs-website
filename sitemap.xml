@@ -7,6 +7,7 @@
     <priority>1.0</priority>
     <image:image><image:loc>https://norulesound.com/og-image.jpg</image:loc><image:title>No Rules Sound — Hard Bounce / Hard Techno</image:title></image:image>
   </url>
+  <url><loc>https://norulesound.com/privacy.html</loc><lastmod>2026-12-02</lastmod><priority>0.3</priority></url>
   <url><loc>https://norulesound.com/llms.txt</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://norulesound.com/llms-full.txt</loc><lastmod>2026-11-29</lastmod></url>
 </urlset>

@@ -11,11 +11,12 @@
   if(!S) return;
   // Reject unsafe schemes before any content is rendered.
   Object.keys(D.socials || {}).forEach(key => { D.socials[key] = S.httpsURL(D.socials[key]); });
+  const prox = u => (u && /^https:\/\/(i[12]\.sndcdn\.com|hypeddit-gates-prod\.s3\.amazonaws\.com)\//.test(u)) ? "/api/img?u=" + encodeURIComponent(u) : u;
   (D.roster || []).forEach(artist => {
     ["soundcloud", "instagram", "beatport", "spotify"].forEach(key => { artist[key] = S.httpsURL(artist[key]); });
-    artist.image = /^assets\/rebrand\/[a-z0-9-]+\.webp$/.test(artist.image || "") ? artist.image : S.httpsURL(artist.image);
+    artist.image = /^assets\/rebrand\/[a-z0-9-]+\.webp$/.test(artist.image || "") ? artist.image : prox(S.httpsURL(artist.image));
   });
-  D.presaves = (Array.isArray(D.presaves) ? D.presaves : []).map(x => ({...x, url: S.httpsURL(x.url), cover: S.httpsURL(x.cover)}));
+  D.presaves = (Array.isArray(D.presaves) ? D.presaves : []).map(x => ({...x, url: S.httpsURL(x.url), cover: prox(S.httpsURL(x.cover))}));
   if(D.newsletter) D.newsletter.fallbackUrl = S.httpsURL(D.newsletter.fallbackUrl);
   if(D.contact){ D.contact.email = S.email(D.contact.email); D.contact.bookingEmail = S.email(D.contact.bookingEmail); }
 
@@ -244,8 +245,9 @@
       iframe.height = "450";
       iframe.style.border = "0";
       iframe.allow = "autoplay";
-      iframe.src = "https://w.soundcloud.com/player/?url=" + encodeURIComponent(tracksUrl) +
+      iframe.dataset.consentSrc = "https://w.soundcloud.com/player/?url=" + encodeURIComponent(tracksUrl) +
         "&color=%23ff2a2a&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false";
+      iframe.dataset.vendor = "SoundCloud"; iframe.dataset.direct = labelSoundcloud; iframe.title = "SoundCloud — No Rules Sound";
       releasesWrap.appendChild(iframe);
     } else {
       const message = el("p", "split__text");
@@ -269,7 +271,8 @@
     const embedSrc = toSpotifyEmbedSrc(D.spotifyPlaylistEmbedUrl || (D.socials && D.socials.spotify));
     if(embedSrc){
       const iframe = document.createElement("iframe");
-      iframe.src = embedSrc;
+      iframe.dataset.consentSrc = embedSrc;
+      iframe.dataset.vendor = "Spotify"; iframe.dataset.direct = (D.socials && D.socials.spotify) || "https://open.spotify.com"; iframe.title = "Spotify — No Rules Sound";
       iframe.width = "100%";
       iframe.height = "380";
       iframe.style.border = "0";
@@ -316,7 +319,7 @@
       presaveBox.classList.add("is-loading");
       fetch("/api/presave", {headers: {Accept: "application/json"}})
         .then(r => r.ok ? r.json() : Promise.reject())
-        .then(d => { if(d && d.ok) draw({title: String(d.track || d.title || ""), artist: String(d.artist || ""), cover: S.httpsURL(d.cover)}, live); })
+        .then(d => { if(d && d.ok) draw({title: String(d.track || d.title || ""), artist: String(d.artist || ""), cover: prox(S.httpsURL(d.cover))}, live); })
         .catch(() => {})
         .finally(() => presaveBox.classList.remove("is-loading"));
     } else if(manual){
@@ -449,7 +452,7 @@
   applyLanguage(currentLang, false);
   document.querySelectorAll('a[target="_blank"]').forEach(link => { link.rel = "noopener noreferrer"; });
   document.querySelectorAll("iframe").forEach(frame => {
-    frame.title = frame.src.includes("spotify") ? "Spotify — No Rules Sound" : frame.src.includes("soundcloud") ? "SoundCloud — No Rules Sound" : "Newsletter";
+    if(!frame.title) frame.title = "Newsletter";
     frame.referrerPolicy = "strict-origin-when-cross-origin";
   });
 
