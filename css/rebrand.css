@@ -350,38 +350,64 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .footer__cookies:hover{opacity:1}
 @media(max-width:560px){.consent{flex-direction:column;align-items:stretch}.consent__row{width:100%}.consent__btn{flex:1}}
 
-/* PAGINE LEGALI */
-.legal{max-width:760px;margin:0 auto;padding:7.5rem 1.25rem 4rem;color:#cfcfcf;line-height:1.7}
-.legal__title{font-size:clamp(2.2rem,8vw,4rem);margin:.4rem 0 .6rem;line-height:1}
-.legal__meta{font-size:.7rem;letter-spacing:.2em;color:#777;margin:0 0 2rem;text-transform:uppercase}
-.legal h2{font-size:1.1rem;letter-spacing:.06em;color:#fff;margin:2.2rem 0 .6rem;padding-top:1.2rem;border-top:1px solid #2a2a2d}
-.legal ul{padding-left:1.2rem}.legal li{margin:.6rem 0}
-.legal a{color:#fff;text-decoration-color:var(--red);text-underline-offset:3px;overflow-wrap:anywhere}
-.legal code{background:#161616;border:1px solid #2a2a2d;padding:.05rem .35rem;font-size:.85em}
-.legal__btn{background:transparent;border:1px solid var(--red);color:#fff;font-family:var(--font-mono,monospace);text-transform:uppercase;letter-spacing:.14em;font-size:.68rem;padding:.7rem 1rem;min-height:44px;cursor:pointer;margin-left:.4rem}
-.legal__btn:hover{background:var(--red)}
-.legal__sep{border:0;border-top:1px solid var(--red);margin:4rem 0 2rem}
-.legal-nav{display:flex;gap:1.4rem}
 .consent__link{color:#fff}
 
-/* CONSENSO v2 + gate embed */
-.consent{flex-direction:column;align-items:stretch;gap:.8rem;max-height:calc(100dvh - 2rem);overflow:auto;padding-top:1.1rem}
-.consent__title{margin:0;font-size:.72rem;letter-spacing:.24em;color:var(--red);text-transform:uppercase;padding-right:2rem}
-.consent__x{position:absolute;top:.2rem;right:.4rem;background:none;border:0;color:#aaa;font-size:1.7rem;line-height:1;min-width:44px;min-height:44px;cursor:pointer}
-.consent__x:hover{color:#fff}
-.consent__link{color:#fff;text-underline-offset:3px;white-space:nowrap}
-.consent__row{display:flex;flex-wrap:wrap;gap:.6rem;width:100%}
-.consent__row .consent__btn{flex:1 1 140px}
-.consent__btn--yes{background:transparent;border-color:#3a3a3d}
-.consent__panel{display:grid;gap:.7rem;border-top:1px solid #2a2a2d;padding-top:.8rem}
-.consent__panel[hidden]{display:none}
-.consent__opt{display:flex;gap:.7rem;align-items:flex-start;font-size:.82rem;color:#ddd;cursor:pointer}
-.consent__opt small{color:#999}
-.consent__opt input{accent-color:var(--red);width:20px;height:20px;margin-top:.15rem;flex-shrink:0}
-.embed-gate{display:flex;flex-direction:column;justify-content:center;gap:.7rem;border:1px dashed #4a4a4e;background:linear-gradient(#0e0e0ef0,#0e0e0ef0),url('../assets/rebrand/thorns-bw.webp') center/cover;padding:1.2rem}
-.embed-gate__t{margin:0;font-size:.72rem;letter-spacing:.22em;color:var(--red);text-transform:uppercase}
-.embed-gate__p{margin:0;font-size:.85rem;color:#bbb;line-height:1.5}
-.embed-gate__row{display:flex;flex-wrap:wrap;gap:.6rem}
-.embed-gate__row .consent__btn{flex:1 1 150px}
-.embed-gate__link{font-size:.8rem;color:#fff;text-underline-offset:3px}
-.events__frame .embed-gate{min-height:280px}
+/* ===== PAGINA PRIVACY (riprogettata) ===== */
+.legal-page{background:#0b0b0b}
+.legal{max-width:880px;margin:0 auto;padding:clamp(6rem,14vw,8.5rem) clamp(1rem,4vw,2rem) 5rem;color:#cfcfcf;line-height:1.75;font-size:1rem}
+.legal__doc[hidden]{display:none}
+.legal__hero{padding-bottom:2rem;border-bottom:1px solid var(--red);margin-bottom:2rem}
+.legal__title{font-size:clamp(2.6rem,10vw,5rem);line-height:.95;margin:.5rem 0 1rem}
+.legal__meta{font-size:.7rem;letter-spacing:.22em;color:#8a8a8a;text-transform:uppercase;margin:0 0 1.4rem}
+.legal__lead{font-size:1.08rem;color:#e4e4e4;max-width:62ch;margin:0}
+.legal__brief{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:0 0 2.4rem}
+.legal__card{border:1px solid #2c2c30;background:linear-gradient(180deg,#141416,#0e0e10);padding:1.1rem 1.1rem 1.2rem;position:relative}
+.legal__card::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--red)}
+.legal__card strong{display:block;color:#fff;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.5rem}
+.legal__card p{margin:0;font-size:.9rem;line-height:1.55;color:#bdbdbd}
+.legal__toc{border:1px solid #2c2c30;padding:1.1rem 1.3rem;margin-bottom:3rem;background:#101012}
+.legal__toc-t{margin:0 0 .7rem;font-size:.68rem;letter-spacing:.24em;color:var(--red);text-transform:uppercase}
+.legal__toc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.2rem 1.6rem}
+.legal__toc a{display:flex;gap:.7rem;align-items:baseline;color:#ddd;text-decoration:none;padding:.4rem 0;min-height:44px;align-items:center;border-bottom:1px solid #1d1d20}
+.legal__toc a:hover{color:#fff}.legal__toc a span{color:var(--red);font-size:.72rem}
+.legal__sec{padding:2.6rem 0;border-top:1px solid #26262a;scroll-margin-top:90px}
+.legal__sec:first-of-type{border-top:0;padding-top:0}
+.legal h2{display:flex;gap:.9rem;align-items:baseline;font-size:clamp(1.25rem,4.5vw,1.8rem);color:#fff;margin:0 0 1.2rem;letter-spacing:.03em}
+.legal__n{color:var(--red);font-size:.8rem;letter-spacing:.14em;flex-shrink:0}
+.legal h3{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:#fff;margin:1.8rem 0 .5rem;font-family:var(--font-mono,monospace)}
+.legal p{margin:.8rem 0}.legal small{color:#8f8f8f}
+.legal ul{padding-left:1.2rem;margin:.8rem 0}.legal li{margin:.55rem 0}.legal li::marker{color:var(--red)}
+.legal a{color:#fff;text-decoration-color:var(--red);text-underline-offset:3px;overflow-wrap:anywhere}
+.legal code{background:#161618;border:1px solid #2c2c30;padding:.05rem .35rem;font-size:.85em;white-space:nowrap}
+.legal__dl{display:grid;grid-template-columns:max-content 1fr;gap:.7rem 1.4rem;margin:1.2rem 0;padding:1.1rem 1.2rem;border:1px solid #2c2c30;background:#101012}
+.legal__dl dt{font-family:var(--font-mono,monospace);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--red);padding-top:.25rem}
+.legal__dl dd{margin:0}
+.legal__cols{columns:2;column-gap:2rem;list-style:none;padding:0}
+.legal__cols li{break-inside:avoid;padding-left:1.1rem;position:relative}.legal__cols li::before{content:"";position:absolute;left:0;top:.8em;width:.5rem;height:2px;background:var(--red)}
+.legal__table{border:1px solid #2c2c30;margin:1.2rem 0;font-size:.9rem}
+.legal__row{display:grid;grid-template-columns:1.25fr 1.35fr 1.3fr 1.1fr;gap:1rem;padding:.9rem 1rem;border-top:1px solid #222226}
+.legal__row:first-child{border-top:0}
+.legal__row:nth-child(even):not(.legal__row--h){background:#0f0f11}
+.legal__row--h{background:#161618;font-family:var(--font-mono,monospace);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+.legal__btn{background:transparent;border:1px solid var(--red);color:#fff;font-family:var(--font-mono,monospace);text-transform:uppercase;letter-spacing:.14em;font-size:.7rem;padding:.8rem 1.3rem;min-height:48px;cursor:pointer}
+.legal__btn:hover{background:var(--red)}
+.legal__sep{display:none}
+.legal-lang{display:inline-flex;gap:.5rem;align-items:center;margin-left:1.4rem}
+.legal-lang button{background:none;border:0;color:#aaa;font:inherit;letter-spacing:.14em;cursor:pointer;min-width:44px;min-height:44px}
+.legal-lang button.is-active{color:var(--red)}
+.legal-footer{border-top:1px solid #26262a}
+@media(max-width:760px){
+  .legal__brief{grid-template-columns:1fr}
+  .legal__toc ol{grid-template-columns:1fr}
+  .legal__cols{columns:1}
+  .legal__dl{grid-template-columns:1fr;gap:.2rem}.legal__dl dd{margin-bottom:.9rem}
+  .legal__row--h{display:none}
+  .legal__row{grid-template-columns:1fr;gap:.35rem;padding:1rem}
+  .legal__row [data-l]:not(:first-child)::before{content:attr(data-l);display:block;font-family:var(--font-mono,monospace);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-top:.4rem}
+  .legal__row [data-l]:first-child{font-size:1rem}
+  .legal code{white-space:normal}
+}
+
+.legal-page .nav{position:fixed;top:0;left:0;right:0;z-index:60}
+.legal-page .legal-nav{display:flex;align-items:center;gap:1.2rem}
+@media(max-width:760px){.legal{font-size:.95rem}.legal__lead{font-size:1rem}.legal__brief{gap:.7rem}}

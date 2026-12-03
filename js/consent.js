@@ -52,7 +52,24 @@
 
   /* ---- Embed di terze parti ---- */
   function mk(tag, cls, text){ var n = document.createElement(tag); if(cls) n.className = cls; if(text) n.textContent = text; return n; }
-  function loadFrame(f){ if(f.dataset.consentSrc){ f.src = f.dataset.consentSrc; f.removeAttribute("data-consent-src"); f.referrerPolicy = "strict-origin-when-cross-origin"; } }
+  function doLoad(f){ f.src = f.dataset.consentSrc; f.removeAttribute("data-consent-src"); f.referrerPolicy = "strict-origin-when-cross-origin"; }
+  /* Il widget RA prende il focus al caricamento e farebbe scorrere la pagina fino a lui: lo carichiamo solo
+     quando è quasi in vista e annulliamo ogni scroll causato dal focus dell'iframe (non dall'utente). */
+  var userMoved = false, lastY = 0;
+  ["wheel", "touchstart", "keydown", "pointerdown", "mousedown"].forEach(function(ev){ window.addEventListener(ev, function(){ userMoved = true; }, {passive: true, once: true}); });
+  window.addEventListener("scroll", function(){ var a = document.activeElement; if(!a || a.tagName !== "IFRAME") lastY = window.scrollY; }, {passive: true});
+  window.addEventListener("blur", function(){ setTimeout(function(){
+    var a = document.activeElement;
+    if(a && a.tagName === "IFRAME" && !userMoved){ a.blur(); window.scrollTo(0, lastY); }
+  }, 0); });
+  function loadFrame(f){
+    if(!f.dataset.consentSrc) return;
+    if(f.dataset.vendor === "Resident Advisor" && "IntersectionObserver" in window){
+      if(f.dataset.watching) return; f.dataset.watching = "1";
+      var io = new IntersectionObserver(function(en){ if(en.some(function(e){ return e.isIntersecting; })){ io.disconnect(); if(f.dataset.consentSrc) doLoad(f); } }, {rootMargin: "250px 0px"});
+      io.observe(f);
+    } else doLoad(f);
+  }
   function gate(f){
     if(f.dataset.gated) return; f.dataset.gated = "1";
     var v = f.dataset.vendor || "terze parti";
@@ -120,7 +137,7 @@
     var c = read();
     applyEmbeds(c);
     if(c && c.meas) loadPixel();
-    if(!c) open();
+    if(!c && !document.body.classList.contains("legal-page")) open();
     ["manageCookies", "manageCookies2"].forEach(function(id){
       var b = document.getElementById(id);
       if(b){ b.addEventListener("click", open); if(b.className.indexOf("legal__btn") < 0) b.textContent = tx("manage"); }
